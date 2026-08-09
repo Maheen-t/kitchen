@@ -1,33 +1,74 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Fusion Kitchen — fresh, hand-made food served all day."
+    />
     <title>Fusion Kitchen</title>
-    <link rel="stylesheet" href="task.css">
-</head>
-<body>
-     <div class="hero">
-        <nav>
-            <img src="logo.png" class="logo">
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Recipe</a></li>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-            <img src="icon.png" class="menu-img">
-        </nav>
-<div class="row">
-    <div class="col">
-        <h1>All happiness depend on a <br> lesisurely breakfast.</h1>
-        <a href="#">Order Now</a>
-    </div>
-    <div class="col">
-        <img src="food.png" class="feacture-img">
-        <img src="ved.jpg" class="thumbnail-img">
-    </div>
-</div>
-     </div>
-       
-</body>
+    <link rel="icon" href="logo.png" />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav>
+        <a href="#" class="logo-link">
+          <img src="logo.png" class="logo" alt="Fusion Kitchen" />
+        </a>
+
+        <button
+          class="menu-btn"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+        >
+          <img src="icon.png" class="menu-img" alt="" />
+        </button>
+
+        <ul id="primary-menu">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">Recipe</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="row">
+        <div class="col col-text">
+          <h1>All happiness depends on a leisurely breakfast.</h1>
+          <p>
+            Slow mornings, fresh ingredients and food made by hand — served from
+            seven till late, every day of the week.
+          </p>
+          <a href="#" class="btn">Order Now</a>
+        </div>
+
+        <div class="col col-media">
+          <img
+            src="food.png"
+            class="feature-img"
+            alt="Bowl of stir-fried noodles with vegetables"
+          />
+          <img
+            src="ved.jpg"
+            class="thumbnail-img"
+            alt="Plate of spaghetti bolognese"
+          />
+        </div>
+      </div>
+    </header>
+
+    <script>
+      const menuBtn = document.querySelector(".menu-btn");
+      const nav = document.querySelector("nav");
+
+      menuBtn.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+    </script>
+  </body>
 </html>
